@@ -1,0 +1,98 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Narwal Vacuum",
+        "description": "Enter the IP address of your Narwal robot vacuum.",
+        "data": {
+          "host": "IP Address",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the vacuum. Check the IP address and ensure the vacuum is powered on.",
+      "unknown": "An unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This vacuum is already configured."
+    }
+  },
+  "entity": {
+    "vacuum": {
+      "vacuum": {
+        "name": "Vacuum"
+      }
+    },
+    "sensor": {
+      "cleaning_area": {
+        "name": "Cleaning area"
+      },
+      "cleaning_time": {
+        "name": "Cleaning time"
+      },
+      "firmware_version": {
+        "name": "Firmware version"
+      },
+      "charging_state": {
+        "name": "Charging",
+        "state": {
+          "charging": "Charging",
+          "fully_charged": "Fully Charged",
+          "not_charging": "Not Charging"
+        }
+      }
+    },
+    "binary_sensor": {
+      "docked": {
+        "name": "Docked",
+        "state": {
+          "on": "Docked",
+          "off": "Undocked"
+        }
+      }
+    },
+    "select": {
+      "mop_humidity": {
+        "name": "Mop humidity",
+        "state": {
+          "dry": "Dry",
+          "normal": "Normal",
+          "wet": "Wet"
+        }
+      },
+      "cleaning_mode": {
+        "name": "Cleaning mode",
+        "state": {
+          "sweep": "Sweep only",
+          "mop": "Mop only",
+          "sweep_and_mop": "Sweep and mop",
+          "sweep_then_mop": "Sweep then mop"
+        }
+      },
+      "suction_level": {
+        "name": "Suction level",
+        "state": {
+          "quiet": "Quiet",
+          "standard": "Standard",
+          "strong": "Strong",
+          "max": "Max"
+        }
+      }
+    },
+    "switch": {
+      "carpet_detection": {
+        "name": "Carpet detection"
+      },
+      "ai_dirt_detection": {
+        "name": "AI dirt detection"
+      },
+      "ai_defecation_detection": {
+        "name": "AI defecation detection"
+      },
+      "child_lock": {
+        "name": "Child lock"
+      }
+    }
+  }
+}

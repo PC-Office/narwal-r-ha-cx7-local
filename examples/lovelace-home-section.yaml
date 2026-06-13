@@ -1,0 +1,126 @@
+type: grid
+cards:
+  - type: heading
+    heading: 云鲸清洁
+    icon: mdi:robot-vacuum
+
+  - type: custom:mushroom-vacuum-card
+    entity: vacuum.yun_jing_xiao_yao_002_max_cx7_vacuum
+    name: 逍遥002 Max
+    commands:
+      - start_pause
+      - stop
+      - return_home
+      - locate
+
+  - type: custom:mushroom-template-card
+    primary: 全屋清扫
+    secondary: 全部区域
+    icon: mdi:home-floor-0
+    icon_color: green
+    layout: vertical
+    tap_action:
+      action: call-service
+      service: script.turn_on
+      target:
+        entity_id: script.narwal_clean_all
+
+  - type: custom:mushroom-template-card
+    primary: 回充
+    secondary: 返回基站
+    icon: mdi:home-import-outline
+    icon_color: blue
+    layout: vertical
+    tap_action:
+      action: call-service
+      service: script.turn_on
+      target:
+        entity_id: script.narwal_return_home
+
+  - type: custom:mushroom-template-card
+    primary: 停止
+    secondary: 停止任务
+    icon: mdi:stop-circle-outline
+    icon_color: red
+    layout: vertical
+    tap_action:
+      action: call-service
+      service: script.turn_on
+      target:
+        entity_id: script.narwal_stop
+
+  - type: heading
+    heading: 按房间清扫
+    icon: mdi:floor-plan
+
+  - type: custom:mushroom-template-card
+    primary: 客厅
+    secondary: 点按清扫
+    icon: mdi:sofa
+    icon_color: blue
+    layout: vertical
+    tap_action:
+      action: call-service
+      service: script.turn_on
+      target:
+        entity_id: script.narwal_clean_living_room
+
+  - type: custom:mushroom-template-card
+    primary: 厨餐厅
+    secondary: 点按清扫
+    icon: mdi:silverware-fork-knife
+    icon_color: amber
+    layout: vertical
+    tap_action:
+      action: call-service
+      service: script.turn_on
+      target:
+        entity_id: script.narwal_clean_dining_room
+
+  - type: custom:mushroom-template-card
+    primary: 主卧
+    secondary: 点按清扫
+    icon: mdi:bed-king
+    icon_color: purple
+    layout: vertical
+    tap_action:
+      action: call-service
+      service: script.turn_on
+      target:
+        entity_id: script.narwal_clean_master_bedroom
+
+  - type: custom:mushroom-template-card
+    primary: 次卧
+    secondary: 点按清扫
+    icon: mdi:bed-single
+    icon_color: indigo
+    layout: vertical
+    tap_action:
+      action: call-service
+      service: script.turn_on
+      target:
+        entity_id: script.narwal_clean_second_bedroom
+
+  - type: custom:mushroom-template-card
+    primary: 书房
+    secondary: 点按清扫
+    icon: mdi:desk
+    icon_color: teal
+    layout: vertical
+    tap_action:
+      action: call-service
+      service: script.turn_on
+      target:
+        entity_id: script.narwal_clean_study
+
+  - type: custom:mushroom-template-card
+    primary: 卫生间
+    secondary: 点按清扫
+    icon: mdi:shower
+    icon_color: cyan
+    layout: vertical
+    tap_action:
+      action: call-service
+      service: script.turn_on
+      target:
+        entity_id: script.narwal_clean_bathroom

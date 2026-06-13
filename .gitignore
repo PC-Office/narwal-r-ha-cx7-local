@@ -1,0 +1,27 @@
+# APK files (too large for GitHub)
+*.apk
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Claude Code local settings
+.claude/
+CLAUDE.md
+
+# Reference repo (local only, not for distribution)
+NarwalIntegration-master/
+
+# HA dev
+*.log
+
+# Tool output (may contain device IDs)
+tools/sniff output/
+tools/*.json
+capture_results*.json
