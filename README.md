@@ -31,6 +31,9 @@ This is a field-tested Home Assistant local-control integration for the Narwal X
 
 - Home Assistant 旧版本兼容补丁。
 - `clean_rooms` / `start_rooms` / `clean_segments` 的 `vacuum.send_command` 后门。
+- 修复按房间清扫：`clean/plan/start` 会丢弃传入的房间参数，改用
+  `clean/start_clean` + StartClean/CleanTask protobuf 结构（含 map_id 和逐房间
+  CleanItem），并在返回 `NOT_READY` 时自动重试，实测通过。
 - 逍遥 002 Max / CX7 的部署记录、脚本示例、首页示例。
 
 ### 已验证环境
@@ -97,8 +100,8 @@ python3 tools/probe_robot.py <robot_ip> BYWBPqSxeC
 | 主卧 | `2` |
 | 次卧 | `3` |
 | 卫生间 | `4` |
-| 阳台/走廊/工具间 | `5` |
-| 书房/衣帽间 | `6` |
+| 走廊 | `5` |
+| 书房 | `6` |
 | 客厅 | `7` |
 
 注意：房间 ID 跟你的云鲸地图有关，不保证每家完全一样。
@@ -126,7 +129,11 @@ data:
 
 #### HA 里能开始清扫，但一点房间就全屋清扫
 
-通常是因为调用了米家 / Xiaomi Home / MIoT 的动作，而不是云鲸本地地图房间 ID。本仓库的 `clean_rooms` 命令走的是云鲸本地 WebSocket 的 `clean/plan/start`。
+通常是因为调用了米家 / Xiaomi Home / MIoT 的动作，而不是云鲸本地地图房间 ID。
+本仓库的 `clean_rooms` 命令走的是云鲸本地 WebSocket 的 `clean/start_clean`
+（`clean/plan/start` 是整屋清扫，且会丢弃传入的房间参数；旧版 flat-roomId
+payload 也会被机器人忽略）。另外 `clean/start_clean` 只在机器人 docked 时可用，
+若返回 `NOT_READY` 集成会自动重试几次。
 
 #### 日志里有 Xiaomi Home 的 Invalid subscription filter
 

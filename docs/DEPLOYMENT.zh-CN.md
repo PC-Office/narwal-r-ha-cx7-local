@@ -89,6 +89,11 @@ command: clean_rooms
 
 不是 Xiaomi Home / MIoT 的 action。
 
+如果旧版本按房间清扫会变成整屋清扫，请确认使用的是本仓库的修复版
+（v1.0.1+）：`clean_rooms` 走 `clean/start_clean` + StartClean/CleanTask
+payload，而不是旧版 flat-roomId。机器人必须处于 docked 状态才能开始
+`clean/start_clean`，返回 `NOT_READY` 时集成会自动重试。
+
 ### 集成加载失败，提示 VacuumActivity
 
 说明你的 HA 版本较旧。此仓库已经包含兼容补丁，请确认你安装的是本仓库版本，不是原始上游版本。

@@ -148,6 +148,7 @@ class CommandResult(IntEnum):
 
     SUCCESS = 1
     NOT_APPLICABLE = 2  # e.g., set_fan_level when not cleaning
+    NOT_READY = 4  # start_clean from STANDBY (sjmotew: only works docked)
     CONFLICT = 3  # e.g., recall when already recalling
 
 
